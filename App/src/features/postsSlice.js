@@ -19,9 +19,9 @@ export const postsSlice = createSlice({
         },
 
         removePost: (state, action) =>{
-            state.items = state.items.filter((post) =>{
+            state.items = state.items.filter((post) =>
                 post.id != action.payload
-            });
+            );
 
             const totalPage = Math.ceil(state.items.length/state.postsPerPage)
 

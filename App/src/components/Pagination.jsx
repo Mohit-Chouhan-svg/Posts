@@ -16,12 +16,14 @@ function Pagination({total}){
         {[...Array(totalPages)].map((_, i)=>{
             const page = i+1
             return (
-                <button key={page} >{page}</button>
+                <button key={page}
+                 onClick={() => dispatch(setPage(page))}
+                 className={page === currentPage ? "active" : ""}>{page}</button>
             )
         })}
 
         <button disabled = {currentPage == totalPages}
-        onClick={() => dispatch(setPage(currentPage - 1))}> Next </button>
+        onClick={() => dispatch(setPage(currentPage + 1))}> Next </button>
 
     </div>
 }
